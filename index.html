@@ -3,7 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#071b36">
+  <meta name="theme-color" content="#041321">
+  <meta name="description" content="Fish Hunt: Ocean Survival — collect glowing food, avoid sharks, and unlock an ocean treasure challenge.">
   <title>Fish Hunt: Ocean Survival</title>
   <link rel="stylesheet" href="./styles/main.css">
   <script type="module" src="./src/main.js"></script>
@@ -25,55 +26,58 @@
     </section>
 
     <section class="game-layout" aria-label="Fish Hunt game">
-      <div class="game-panel">
-        <div class="hud" aria-label="Game statistics">
-          <div class="hud-stat"><span class="hud-label">SCORE</span><strong id="scoreValue">0000</strong></div>
-          <div class="hud-stat"><span class="hud-label">TIME LEFT</span><strong id="timeValue">60<span class="hud-unit">s</span></strong></div>
-          <div class="hud-stat health-stat"><span class="hud-label">HEALTH</span><strong id="healthValue" aria-label="3 lives">♥ ♥ ♥</strong></div>
-        </div>
-        <div class="game-toolbar" aria-label="Game controls">
-          <div class="active-effects" id="activeEffects" aria-live="polite">No active power-ups</div>
-          <div class="toolbar-actions">
-            <button id="pauseButton" class="utility-button" type="button" disabled aria-label="Pause game">Ⅱ Pause</button>
-            <button id="soundButton" class="utility-button" type="button" aria-pressed="false">♫ Sound off</button>
+      <div class="game-column">
+        <div class="game-panel">
+          <div class="hud" aria-label="Game statistics">
+            <div class="hud-stat"><span class="hud-label">SCORE</span><strong id="scoreValue">0000</strong></div>
+            <div class="hud-stat"><span class="hud-label">TIME LEFT</span><strong id="timeValue">60<span class="hud-unit">s</span></strong></div>
+            <div class="hud-stat health-stat"><span class="hud-label">HEALTH</span><strong id="healthValue" aria-label="3 lives">♥ ♥ ♥</strong></div>
           </div>
-        </div>
-        <div class="canvas-wrap">
-          <canvas id="gameCanvas" width="960" height="540" aria-label="Ocean game area" role="img"></canvas>
-          <div id="gameOverlay" class="game-overlay">
-            <div class="overlay-card">
-              <div id="overlayIcon" class="overlay-icon" aria-hidden="true">🌊</div>
-              <p id="overlayKicker" class="overlay-kicker">YOUR ADVENTURE STARTS HERE</p>
-              <h2 id="overlayTitle">Ready to dive?</h2>
-              <p id="overlayText">Collect the glowing pearls of food and dodge the hungry sharks. You have 60 seconds and 3 hearts.</p>
-              <button id="startButton" class="primary-button">Start swimming <span aria-hidden="true">→</span></button>
+          <div class="game-toolbar" aria-label="Game controls">
+            <div class="active-effects" id="activeEffects" aria-live="polite">No active power-ups</div>
+            <div class="toolbar-actions">
+              <button id="pauseButton" class="utility-button" type="button" disabled aria-label="Pause game">Ⅱ Pause</button>
+              <button id="soundButton" class="utility-button" type="button" aria-pressed="false">♫ Effects off</button>
+              <button id="musicButton" class="utility-button" type="button" aria-pressed="false">♪ Music off</button>
+            </div>
+          </div>
+          <div class="canvas-wrap">
+            <canvas id="gameCanvas" width="960" height="540" aria-label="Ocean game area" role="img"></canvas>
+            <div id="gameOverlay" class="game-overlay">
+              <div class="overlay-card">
+                <div id="overlayIcon" class="overlay-icon" aria-hidden="true">🌊</div>
+                <p id="overlayKicker" class="overlay-kicker">YOUR ADVENTURE STARTS HERE</p>
+                <h2 id="overlayTitle">Ready to dive?</h2>
+                <p id="overlayText">Collect the glowing pearls of food and dodge the hungry sharks. You have 60 seconds and 3 hearts.</p>
+                <button id="startButton" class="primary-button" type="button">Start swimming <span aria-hidden="true">→</span></button>
+              </div>
+            </div>
+          </div>
+          <div class="game-footer">
+            <span><span class="keycap">W</span><span class="keycap">A</span><span class="keycap">S</span><span class="keycap">D</span> or arrow keys to swim</span>
+            <span class="footer-divider">•</span>
+            <span>Food <b class="food-dot">●</b> +10 points</span>
+            <span class="footer-divider">•</span>
+            <span>Shark <b class="danger-dot">●</b> −1 heart</span>
+            <span class="footer-divider">•</span>
+            <span>Power-up <b class="power-dot">◆</b> special effect</span>
+            <span class="footer-divider">•</span>
+            <span><span class="keycap">P</span> pause</span>
+          </div>
+          <div class="touch-controls" aria-label="Touch movement controls">
+            <button type="button" data-direction="up" aria-label="Swim up">↑</button>
+            <div class="touch-mid">
+              <button type="button" data-direction="left" aria-label="Swim left">←</button>
+              <button type="button" data-direction="down" aria-label="Swim down">↓</button>
+              <button type="button" data-direction="right" aria-label="Swim right">→</button>
             </div>
           </div>
         </div>
-        <div class="game-footer">
-          <span><span class="keycap">W</span><span class="keycap">A</span><span class="keycap">S</span><span class="keycap">D</span> or arrow keys to swim</span>
-          <span class="footer-divider">•</span>
-          <span>Food <b class="food-dot">●</b> +10 points</span>
-          <span class="footer-divider">•</span>
-          <span>Shark <b class="danger-dot">●</b> −1 heart</span>
-          <span class="footer-divider">•</span>
-          <span>Power-up <b class="power-dot">◆</b> special effect</span>
-          <span class="footer-divider">•</span>
-          <span><span class="keycap">P</span> pause</span>
-        </div>
-        <div class="touch-controls" aria-label="Touch movement controls">
-          <button type="button" data-direction="up" aria-label="Swim up">↑</button>
-          <div class="touch-mid">
-            <button type="button" data-direction="left" aria-label="Swim left">←</button>
-            <button type="button" data-direction="down" aria-label="Swim down">↓</button>
-            <button type="button" data-direction="right" aria-label="Swim right">→</button>
-          </div>
-        </div>
+        <div class="game-tip"><span class="tip-symbol" aria-hidden="true">✦</span><span><strong>Survival tip</strong> Keep moving. Sharks get faster as your dive continues.</span></div>
       </div>
 
       <aside class="side-panel">
         <div class="side-card identity-card" aria-labelledby="identityTitle">
-          <div class="best-heading"><span class="card-label">VIRTUAL IDENTITY</span><span aria-hidden="true">♙</span></div>
           <h2 id="identityTitle">Player profile</h2>
           <p class="identity-intro">Create a player profile or sign in to unlock gameplay. Use a made-up PIN for this coursework demo.</p>
           <form id="identityForm" class="identity-form">
@@ -88,53 +92,53 @@
           </form>
           <p id="identityStatus" class="identity-status" role="status" aria-live="polite">Not signed in. Create a profile or sign in to unlock the game.</p>
           <button id="logoutIdentityButton" class="utility-button identity-logout" type="button" hidden>Sign out</button>
-          <p class="identity-warning">Coursework demo only: profiles are stored in this browser. This client-side gate is not production-grade security.</p>
         </div>
-        <div class="side-card mission-card">
-          <div class="card-icon">✦</div>
-          <p class="card-label">YOUR MISSION</p>
-          <h2>Make every second count.</h2>
-          <p>Gather food to build your score while staying out of a predator's way. The longer you survive, the faster the ocean gets.</p>
-          <div class="mission-rule"><span>01</span> Find the food</div>
-          <div class="mission-rule"><span>02</span> Avoid the sharks</div>
-          <div class="mission-rule"><span>03</span> Beat your best</div>
-        </div>
-        <div class="side-card api-card" aria-labelledby="challengeTitle">
-          <div class="best-heading"><span class="card-label">LIVE API CHALLENGE</span><span aria-hidden="true">⌁</span></div>
-          <h2 id="challengeTitle">Ocean puzzle</h2>
-          <p class="api-intro">Collect 10 food items to discover one treasure chest per dive. Solve its live Fish Game API puzzle to unlock +50 points and an 8-second shield. You can also load a practice puzzle here; practice puzzles do not trigger gameplay rewards.</p>
-          <button id="loadPuzzleButton" class="utility-button api-load-button" type="button">Load a puzzle</button>
-          <p id="apiStatus" class="api-status" role="status" aria-live="polite">Puzzle not loaded yet.</p>
-          <div id="puzzleArea" class="puzzle-area" hidden>
-            <img id="puzzleImage" class="puzzle-image" alt="Puzzle supplied by the Fish Game API" referrerpolicy="no-referrer">
-            <form id="puzzleForm" class="puzzle-form">
-              <label for="fishAnswer">Fish value</label>
-              <input id="fishAnswer" name="fishAnswer" type="number" step="1" inputmode="numeric" required autocomplete="off">
-              <label for="chestAnswer">Chest value</label>
-              <input id="chestAnswer" name="chestAnswer" type="number" step="1" inputmode="numeric" required autocomplete="off">
-              <button id="checkPuzzleButton" class="primary-button" type="submit">Check answers</button>
-            </form>
-            <p id="puzzleFeedback" class="puzzle-feedback" aria-live="polite"></p>
-          </div>
-          <p class="api-footnote">Requires a network connection. If browser access is blocked by CORS or the service is unavailable, the main survival game remains playable.</p>
-        </div>
+
         <div class="side-card best-card">
           <div class="best-heading"><span class="card-label">SESSION BEST</span><span aria-hidden="true">↗</span></div>
           <strong id="bestValue">0000</strong>
           <p>Best score on this device</p>
         </div>
+
         <div class="side-card stats-card">
           <div class="best-heading"><span class="card-label">DIVE RECORD</span><span aria-hidden="true">◈</span></div>
           <div class="record-row"><span>Rounds completed</span><strong id="roundsValue">0</strong></div>
           <div class="record-row"><span>Food collected</span><strong id="foodValue">0</strong></div>
           <div class="record-row"><span>Total score</span><strong id="totalScoreValue">0</strong></div>
-          <p>Saved on this browser, when storage is available.</p>
         </div>
-        <div class="side-note"><span aria-hidden="true">◈</span> Phase 6 · virtual identity &amp; authentication</div>
+        <div class="side-note"><span aria-hidden="true">◈</span></div>
       </aside>
     </section>
     <footer class="page-footer">FISH HUNT <span>·</span> A SMALL GAME, A BIG OCEAN</footer>
   </main>
+  <dialog id="puzzleDialog" class="puzzle-dialog" aria-labelledby="puzzleDialogTitle">
+    <div class="puzzle-dialog-card">
+      <div class="puzzle-dialog-heading">
+        <div>
+          <p class="card-label">FISH GAME CHALLENGE</p>
+          <h2 id="puzzleDialogTitle">The magic pearl</h2>
+          <p id="puzzleModalStatus" class="puzzle-modal-status" role="status" aria-live="polite">Calling the ocean puzzle...</p>
+        </div>
+        <button id="closePuzzleButton" class="dialog-close" type="button" aria-label="Close puzzle">×</button>
+      </div>
+      <div id="puzzleArea" class="puzzle-area" hidden>
+        <img id="puzzleImage" class="puzzle-image" alt="Puzzle supplied by the Fish Game API" referrerpolicy="no-referrer">
+        <form id="puzzleForm" class="puzzle-form">
+          <label for="fishAnswer">Fish value</label>
+          <input id="fishAnswer" name="fishAnswer" type="number" step="1" inputmode="numeric" required autocomplete="off">
+          <label for="chestAnswer">Chest value</label>
+          <input id="chestAnswer" name="chestAnswer" type="number" step="1" inputmode="numeric" required autocomplete="off">
+          <button id="checkPuzzleButton" class="primary-button" type="submit">Unlock treasure</button>
+        </form>
+        <p id="puzzleFeedback" class="puzzle-feedback" aria-live="polite"></p>
+      </div>
+      <div class="puzzle-dialog-actions">
+        <button id="puzzleRetryButton" class="utility-button" type="button">Try loading again</button>
+        <p>Correct answers close this window. Treasure challenges pause your dive until solved.</p>
+      </div>
+    </div>
+  </dialog>
+  <audio id="backgroundMusic" src="./assets/audio/ocean-ambient.mp3" preload="metadata" loop></audio>
   <noscript><p class="noscript">Fish Hunt needs JavaScript enabled to run.</p></noscript>
 </body>
 </html>

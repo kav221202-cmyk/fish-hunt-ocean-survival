@@ -1,10 +1,3 @@
-/**
- * Local browser event contract for Fish Hunt.
- *
- * These events coordinate modules inside this browser tab. They are not a
- * distributed message broker and should not be treated as trusted security
- * signals. Keep payloads small and avoid including secrets or puzzle answers.
- */
 export const GAME_EVENTS = Object.freeze({
   ROUND_STARTED: "round-started",
   ROUND_PAUSED: "round-paused",

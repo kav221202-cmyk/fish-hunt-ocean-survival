@@ -1,10 +1,4 @@
-/**
- * Fish Game API adapter.
- * Keeps network/protocol details out of the game UI (low coupling).
- * Endpoint contract based on the assignment API documentation and the
- * observed JSON shape: { question: URL, fish: number, chest: number }.
- * The UI does not display solution values until the player submits.
- */
+
 export const FISH_API_ENDPOINT = "https://marcconrad.com/uob/fish/api.php?out=json";
 
 export class FishApiError extends Error {

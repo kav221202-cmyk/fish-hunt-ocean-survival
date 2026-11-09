@@ -1,81 +1,77 @@
 # Fish Hunt: Ocean Survival
 
-A browser-based 2D survival game built with HTML, CSS, and vanilla JavaScript for the CIS045-3 Distributed Service Architectures assignment.
+**Fish Hunt: Ocean Survival** is a browser-based 2D survival game built with HTML, CSS, and vanilla JavaScript for the CIS045-3 Distributed Service Architectures assignment. The player collects food, avoids sharks, manages health and time, and can solve a puzzle supplied by the University of Bedfordshire Fish Game API.
 
-## Current phase
+## Project status
 
-**Phase 6 — Virtual Identity and Authentication (browser-only coursework demonstration).** Players must create a local demo profile or sign in to an existing profile before they can start or restart a round. Signing out stops an active round and returns the game to its locked state. This phase adds an authentication gate to the Phase 5 event architecture; it does **not** provide production-grade authentication because there is no trusted server enforcing identity or authorization.
+The implementation includes the core survival game, game systems, API integration, event-based coordination, and a browser-only virtual identity demonstration. Phase 7 adds a documented validation process and static checks. JavaScript syntax checks were run against all four source modules while preparing this package and passed. **Full browser regression tests, visual checks in the user's browser, and a live API test have not been independently executed as part of this package preparation.** Their outcomes must not be inferred from the static checks; record observed results in `docs/phase-7-test-results.md` after execution.
 
 ## Features
 
-### Survival game
+### Survival gameplay
 
-- Keyboard movement with W/A/S/D or arrow keys
-- On-screen touch controls on small screens
-- Food collection and score tracking
-- Sharks, health, temporary hit invulnerability, and increasing difficulty
-- 60-second round timer and game-over/restart flow
-- Pause/resume using the Pause button, `P`, or `Escape`
-- Automatic pause when the browser window loses focus
-- Shield, bonus-score, and slow-current power-ups
-- Optional generated sound effects using the Web Audio API, with a saved preference
-- Best score and aggregate round/food/score statistics saved locally when browser storage is available
-- One treasure-chest encounter per run after the food milestone, integrated with the external Fish Game API
-- Centralized `fishhunt:*` custom-event contract in `src/events/gameEvents.js`
-- Responsive layout
+- Move using **W/A/S/D** or the arrow keys.
+- On-screen directional controls are provided for smaller/touch screens.
+- Collect food to increase score.
+- Avoid sharks; collisions affect health and use temporary hit invulnerability.
+- Survive the 60-second round while the difficulty increases.
+- Pause/resume using the Pause button, `P`, or `Escape`.
+- The game pauses automatically when the browser window loses focus.
+- Collect shield, bonus-score, and slow-current power-ups.
+- Optional generated sound effects use the Web Audio API; the sound preference is saved when browser storage is available.
+- Best score and aggregate round, food, and score statistics are stored locally when storage is available.
 
-### Virtual identity and authentication
+### Fish Game API treasure challenge
 
-- Create a local demo profile with a username and a made-up 6–12 digit PIN
-- Sign in to an existing profile and sign out
-- Usernames are case-insensitive for lookup and restricted to 3–20 letters, digits, underscores, or hyphens
-- Each profile receives a random salt and profile ID
-- The PIN itself is not stored; a PBKDF2-HMAC-SHA-256 verifier is derived with the browser Web Crypto API (150,000 iterations, 256-bit output)
-- Profile records are stored in `localStorage`; the current signed-in username is held in `sessionStorage`
-- The game Start button is disabled for guests, keyboard start attempts are rejected, and the gameplay loop checks authentication
-- Signing out stops the active round and relocks the game
-- Authentication lifecycle events are emitted without including the PIN or verifier in their payloads
+- Requests a puzzle from the external Fish Game API using HTTP `GET` and JSON.
+- After the configured food milestone (10 items in the current source), a treasure challenge is intended to trigger once per dive.
+- Players enter the fish and chest values shown by the puzzle image.
+- A correct gameplay challenge answer is intended to grant **50 points** and an **8-second shield**; practice puzzles do not grant gameplay rewards.
+- Loading and error feedback are handled by the API adapter and UI.
+- Availability depends on internet access, the external service, and browser CORS policy. If the request fails, record the actual message and whether gameplay remains usable.
 
-**Use only made-up demo credentials. Never reuse a real password or PIN.** Browser storage is controlled by the user, and the client code can be changed by the user; therefore, this is an educational demonstration, not production-grade security.
+### Virtual identity (coursework demonstration)
 
-### Fish Game API challenge
+- Create a local demo profile, sign in, and sign out.
+- Usernames are 3–20 characters and allow letters, numbers, underscores, and hyphens; lookup is case-insensitive.
+- PINs must be 6–12 digits. Use a made-up PIN only; never reuse a real credential.
+- A random salt and PBKDF2-HMAC-SHA-256 verifier (150,000 iterations, 256-bit output) are stored instead of the raw PIN.
+- Profile records are stored in `localStorage`; the current signed-in username is held in `sessionStorage`.
+- Gameplay is gated until a profile is signed in. Signing out stops the active round and returns the game to its locked state.
+- Authentication lifecycle events do not include the raw PIN or verifier.
 
-- The game requests puzzle data from the external Fish Game API using HTTP `GET` and JSON
-- The API adapter in `src/api/fishApi.js` validates the HTTP response, JSON, expected fields, and puzzle-image URL
-- The returned puzzle image is displayed with fields for submitting the answer values
-- Loading, success, and failure states are shown
-- The treasure-chest challenge is designed to trigger once per run after the food milestone, rather than repeatedly interrupting normal play
-- API availability depends on network conditions, the external service, and browser cross-origin (CORS) policy
-
-The live API has not been confirmed by this README. Test it in your browser and record the actual outcome before claiming that it works successfully.
+**Security limitation:** this is not production-grade authentication. All client code and browser storage are controlled by the user, and there is no trusted server enforcing identity or authorizing scores/rewards. Numeric PINs have limited entropy. Do not use real credentials or sensitive information.
 
 ## Run locally
 
-JavaScript ES modules and Web Crypto features work most reliably on `localhost` or HTTPS. From the project root, run:
+Use a local HTTP server; do not open `index.html` directly using a `file://` URL.
+
+From the project root (the directory containing `index.html`):
 
 ```powershell
 py -m http.server 5500
 ```
 
-Then open <http://localhost:5500>. If `py` is unavailable, try:
+If `py` is unavailable:
 
 ```bash
 python -m http.server 5500
 ```
 
-Alternatively, use the VS Code Live Server extension. Stop the Python server with `Ctrl+C`. Do not open `index.html` directly through a `file://` URL; browser module loading and secure-context features may be unavailable there.
+Open <http://localhost:5500>. Alternatively, use the VS Code Live Server extension. Stop the Python server with `Ctrl+C`.
 
 ## Controls
 
-- `W`, `A`, `S`, `D` or arrow keys: swim
-- `P` or `Escape`: pause/resume during a round
-- Space: start or restart when allowed by the game state
-- On-screen directional buttons: swim on supported touch devices
-- Pause and Sound buttons: use the controls above the ocean canvas
-- Virtual Identity panel: create a demo profile, sign in, or sign out
-- Ocean Puzzle panel: request or practise a Fish Game API puzzle when available
-
-A player must be signed in before starting or restarting a round. If authentication is unavailable because browser storage or Web Crypto is unavailable, the game should remain locked and show an error message.
+| Input | Action |
+|---|---|
+| `W`, `A`, `S`, `D` or arrow keys | Swim |
+| `P` or `Escape` | Pause/resume during a round |
+| Space | Start/restart where allowed by the current game state |
+| On-screen directional buttons | Swim on supported touch devices |
+| Pause button | Pause/resume the round |
+| Sound button | Toggle sound effects |
+| Virtual Identity panel | Create a demo profile, sign in, or sign out |
+| Ocean Puzzle panel | Load a practice puzzle when the external API is available |
 
 ## Project structure
 
@@ -86,69 +82,74 @@ fish-hunt/
 ├── styles/
 │   └── main.css
 ├── src/
-│   ├── main.js
+│   ├── main.js                 # Game state, simulation, rendering, UI and integration
 │   ├── api/
-│   │   └── fishApi.js
+│   │   └── fishApi.js          # HTTP request and API response validation
 │   ├── auth/
-│   │   └── profileAuth.js
+│   │   └── profileAuth.js      # Browser-only demo profile workflow
 │   └── events/
-│       └── gameEvents.js
+│       └── gameEvents.js       # Shared custom-event names/helpers
+├── scripts/
+│   └── phase-7-static-check.ps1
+├── tests/
+│   └── browser-regression-checklist.md
 └── docs/
+    ├── api-investigation.md
     ├── phase-1-test-results.md
     ├── phase-2-test-results.md
     ├── phase-3-test-results.md
     ├── phase-4-test-results.md
     ├── phase-5-test-results.md
-    └── phase-6-test-results.md
+    ├── phase-6-test-results.md
+    └── phase-7-test-results.md
 ```
 
-The exact set of documentation files may differ if you have kept or added files from earlier phases in your own repository. Do not delete your existing test evidence or proposal documents when merging updates.
+## Architecture and coursework concepts
 
-## Architecture and assignment concepts
+- **Separation of concerns:** `index.html` defines the page structure, `styles/main.css` defines presentation, and `src/main.js` coordinates game state and the UI. The main module is still relatively large and could be decomposed further in future work.
+- **Low coupling:** the API-specific network and response handling is isolated in `src/api/fishApi.js`, so the rest of the game does not need to know HTTP details.
+- **Validation and error handling:** the API adapter checks HTTP status, JSON parsing, required values, and the puzzle image URL before returning data.
+- **Event-based interoperability:** `src/events/gameEvents.js` centralizes custom events used for communication between features. These events coordinate code in the same browser; they are not a distributed message broker.
+- **State-driven gameplay:** game modes, timer, health, score, hazards, power-ups and treasure challenge state coordinate the round lifecycle.
+- **Persistence:** `localStorage` stores local statistics, preferences and demo account records; `sessionStorage` stores the current demo session marker. Storage can be edited or cleared by the user.
+- **Responsive and accessible UI:** semantic form labels, button types, live status regions, keyboard controls, focus styles, and responsive CSS support usability. These should still be checked in the target browser and viewport sizes.
 
-- `index.html` contains the page structure, game canvas, HUD, controls, virtual-identity form, and API puzzle panel.
-- `styles/main.css` contains presentation and responsive styling.
-- `src/main.js` manages game state, input, simulation, collision checks, rendering, power-ups, sound, local statistics, round transitions, the API panel, and gameplay access gating. This file still has several responsibilities and could be split into smaller modules in a future refactor.
-- `src/api/fishApi.js` isolates the external HTTP request and response validation from the main UI logic. The browser `fetch()` API makes an HTTP `GET` request and requests JSON.
-- `src/auth/profileAuth.js` implements the local demo-profile workflow, PIN verifier derivation, session marker, and authentication lifecycle events.
-- `src/events/gameEvents.js` centralizes custom event names and helpers. These are same-browser events for modular coordination, not a distributed message broker. A client event must never be treated as proof of identity or permission.
-- `localStorage` stores game preferences/statistics and local demo account records. `sessionStorage` stores the current demo sign-in marker. These stores can be edited or cleared by the user.
+## Phase 7 — validation and evidence
 
-## Security assessment and production alternative
+Phase 7 focuses on static validation, browser regression testing, evidence capture, and recording limitations rather than adding new gameplay features.
 
-Phase 6 implements a functional sign-in-before-play UI/application gate, but it is **not production-grade authentication**. All HTML and JavaScript run on the player's device. A technically capable user can edit client code, modify browser storage, or use developer tools to bypass the gate. There is no trusted server, server-side authorization, rate limiting, account recovery, or server-validated score/reward handling. PBKDF2 and per-profile salts avoid storing a raw PIN, but they do not make client-side identity secure. Numeric PINs have limited entropy and can be guessed offline if a verifier is copied.
+### Static checks performed for this package
 
-For a real deployment, use a managed identity provider such as Supabase Auth or Firebase Authentication, or implement authentication on a trusted backend. A backend must verify identity and authorize protected operations. If using Supabase, configure Row Level Security for user-owned records. Never put service-role keys, database passwords, or other private secrets in browser JavaScript. Validate scores and rewards on the server if they must resist tampering. A custom backend would also need secure transport (HTTPS), suitable password hashing such as Argon2id or scrypt, secure session handling, rate limiting, input validation, account recovery, and CSRF protections where relevant. This package does not configure or deploy such a backend/provider.
+The following commands were executed with Node.js v22.16.0 and each returned exit code `0`:
 
-Alternatives include a server-issued anonymous player ID for lightweight play, an OAuth 2.0 / OpenID Connect identity provider, or WebAuthn/passkeys. Each real option still requires server-side validation and authorization. Confirm with the lecturer which level is required before implementing a production backend.
+```bash
+node --check src/main.js
+node --check src/api/fishApi.js
+node --check src/events/gameEvents.js
+node --check src/auth/profileAuth.js
+```
 
-## Testing
+These checks validate JavaScript syntax only. They do not prove that the browser UI works, the API is reachable, or gameplay paths pass end-to-end tests.
 
-Use the Phase 6 identity documentation and test-results template in `docs/`. Record only results observed in your browser; do not mark a test as passed merely because the code is present.
+### Browser checks and evidence
 
-At minimum, test:
+The browser regression checklist is in `tests/browser-regression-checklist.md`; the Phase 7 results log is `docs/phase-7-test-results.md`. Record actual outcomes for profile creation/sign-in/sign-out, gameplay movement, scoring, collisions, timer, pause/resume, power-ups, treasure challenge, API success/failure, storage behaviour, console output and responsive controls. Capture genuine screenshots in an `evidence/` folder if required by the assignment. Do not mark browser tests as passed unless they were run and observed.
 
-1. Guest attempts to start with the Start button and keyboard; the game remains locked.
-2. Create a valid demo profile; the profile is created and the game unlocks.
-3. Duplicate username, invalid username, and invalid PIN inputs are rejected.
-4. Sign in with correct credentials succeeds; incorrect credentials fail and keep gameplay locked.
-5. Sign out stops an active round and relocks the game.
-6. Reload behaviour matches the documented session handling.
-7. Storage-disabled or unavailable Web Crypto paths show an error and do not unlock the game.
-8. Stored account data contains no raw PIN; authentication event payloads contain no PIN or verifier.
-9. Existing gameplay still works after sign-in, including pause/resume, collisions, scoring, power-ups, timer, and restart.
-10. The treasure-chest challenge and live Fish Game API request work, or their observed failure is documented.
+## Known limitations and recommended improvements
 
-Inspect the browser developer console for errors and capture screenshots of actual results for the assignment evidence. If a test fails, record the observed behaviour and fix it before reporting the test as passed.
+1. **Authentication:** replace the local demonstration with a trusted authentication provider or backend only if the assignment/lecturer requires it. A real system needs server-side authorization and secure session handling.
+2. **API dependency:** the puzzle service can be unavailable or blocked by CORS. The game should show a clear error and remain recoverable; document what happens in the test environment.
+3. **Local records:** browser-stored scores and statistics are not tamper-resistant or synchronized across devices.
+4. **Main-module size:** `src/main.js` currently coordinates many responsibilities. A future refactor could extract rendering, input, audio, statistics and challenge UI into focused modules, but avoid a broad refactor during final validation unless a defect requires it.
+5. **UI/UX validation:** verify at desktop and narrow/mobile widths; check contrast, keyboard focus, form validation, overlay readability and touch target sizes in the actual browser.
+6. **Evidence quality:** use screenshots from the running application and maintain a clear link between test IDs, observed outcomes, and screenshots/defect IDs.
 
-## Acknowledgements and references
+## References
 
-- Fish Game API: <https://marcconrad.com/uob/fish/doc.php>
+- University of Bedfordshire Fish Game API documentation: <https://marcconrad.com/uob/fish/doc.php>
 - MDN Web Docs — Fetch API: <https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API>
 - MDN Web Docs — Web Crypto API: <https://developer.mozilla.org/en-US/docs/Web/API/Web_Crypto_API>
 - MDN Web Docs — `localStorage`: <https://developer.mozilla.org/en-US/docs/Web/API/Window/localStorage>
 - MDN Web Docs — `sessionStorage`: <https://developer.mozilla.org/en-US/docs/Web/API/Window/sessionStorage>
 - OWASP Authentication Cheat Sheet: <https://cheatsheetseries.owasp.org/cheatsheets/Authentication_Cheat_Sheet.html>
 - OWASP Password Storage Cheat Sheet: <https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html>
-
-

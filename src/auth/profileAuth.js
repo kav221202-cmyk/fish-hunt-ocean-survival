@@ -1,9 +1,3 @@
-/**
- * Phase 6 — browser-only identity/authentication demonstration.
- * Password/PIN verifiers are derived with PBKDF2 + a per-account random salt.
- * This is NOT production authentication: browser storage and client code are
- * controlled by the user. A real deployment needs a trusted server.
- */
 import { emitGameEvent } from "../events/gameEvents.js";
 
 const ACCOUNTS_KEY = "fishHuntDemoAccountsV1";

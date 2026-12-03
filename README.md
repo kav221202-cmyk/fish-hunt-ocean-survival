@@ -73,36 +73,7 @@ Open <http://localhost:5500>. Alternatively, use the VS Code Live Server extensi
 | Virtual Identity panel | Create a demo profile, sign in, or sign out |
 | Ocean Puzzle panel | Load a practice puzzle when the external API is available |
 
-## Project structure
 
-```text
-fish-hunt/
-├── index.html
-├── README.md
-├── styles/
-│   └── main.css
-├── src/
-│   ├── main.js                 # Game state, simulation, rendering, UI and integration
-│   ├── api/
-│   │   └── fishApi.js          # HTTP request and API response validation
-│   ├── auth/
-│   │   └── profileAuth.js      # Browser-only demo profile workflow
-│   └── events/
-│       └── gameEvents.js       # Shared custom-event names/helpers
-├── scripts/
-│   └── phase-7-static-check.ps1
-├── tests/
-│   └── browser-regression-checklist.md
-└── docs/
-    ├── api-investigation.md
-    ├── phase-1-test-results.md
-    ├── phase-2-test-results.md
-    ├── phase-3-test-results.md
-    ├── phase-4-test-results.md
-    ├── phase-5-test-results.md
-    ├── phase-6-test-results.md
-    └── phase-7-test-results.md
-```
 
 ## Architecture and coursework concepts
 
@@ -114,26 +85,6 @@ fish-hunt/
 - **Persistence:** `localStorage` stores local statistics, preferences and demo account records; `sessionStorage` stores the current demo session marker. Storage can be edited or cleared by the user.
 - **Responsive and accessible UI:** semantic form labels, button types, live status regions, keyboard controls, focus styles, and responsive CSS support usability. These should still be checked in the target browser and viewport sizes.
 
-## Phase 7 — validation and evidence
-
-Phase 7 focuses on static validation, browser regression testing, evidence capture, and recording limitations rather than adding new gameplay features.
-
-### Static checks performed for this package
-
-The following commands were executed with Node.js v22.16.0 and each returned exit code `0`:
-
-```bash
-node --check src/main.js
-node --check src/api/fishApi.js
-node --check src/events/gameEvents.js
-node --check src/auth/profileAuth.js
-```
-
-These checks validate JavaScript syntax only. They do not prove that the browser UI works, the API is reachable, or gameplay paths pass end-to-end tests.
-
-### Browser checks and evidence
-
-The browser regression checklist is in `tests/browser-regression-checklist.md`; the Phase 7 results log is `docs/phase-7-test-results.md`. Record actual outcomes for profile creation/sign-in/sign-out, gameplay movement, scoring, collisions, timer, pause/resume, power-ups, treasure challenge, API success/failure, storage behaviour, console output and responsive controls. Capture genuine screenshots in an `evidence/` folder if required by the assignment. Do not mark browser tests as passed unless they were run and observed.
 
 ## Known limitations and recommended improvements
 

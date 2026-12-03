@@ -833,7 +833,7 @@ function updateFood(dt) {
 
       updateHud();
       playTone(680, 0.055);
-
+     
       emitGameEvent("food-collected", {
         score: state.score,
         roundFood: state.foodCollectedThisRound,
@@ -1531,7 +1531,7 @@ function gameLoop(timestamp) {
   }
 }
 
-/** Pause the game for the treasure-chest API challenge. */
+//treasure challenge activation
 function beginApiPuzzleChallenge() {
   if (
     state.puzzleChallengeActive ||
@@ -1583,7 +1583,7 @@ function beginApiPuzzleChallenge() {
   loadApiPuzzle();
 }
 
-/** Load a puzzle using the Fish Game API adapter. */
+//loading the API challenge
 async function loadApiPuzzle() {
   const requestId = ++puzzleRequestSequence;
 
@@ -1616,6 +1616,7 @@ async function loadApiPuzzle() {
     () => controller.abort(),
     12000
   );
+
 
   try {
     const puzzle = await fetchFishPuzzle({
@@ -1688,6 +1689,7 @@ async function loadApiPuzzle() {
   }
 }
 
+//checking answers and rewarding the player
 function checkApiPuzzle(event) {
   event.preventDefault();
 

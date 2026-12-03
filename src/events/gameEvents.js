@@ -22,7 +22,7 @@ export const GAME_EVENTS = Object.freeze({
 
 const PREFIX = "fishhunt:";
 
-/** Emit a documented local event with a plain-object detail payload. */
+
 export function emitGameEvent(name, detail = {}) {
   if (typeof name !== "string" || !name.trim()) {
     throw new TypeError("A non-empty game event name is required.");
@@ -32,7 +32,7 @@ export function emitGameEvent(name, detail = {}) {
   }));
 }
 
-/** Subscribe to one game event. Returns an unsubscribe function for cleanup. */
+
 export function onGameEvent(name, handler, options = {}) {
   if (typeof handler !== "function") {
     throw new TypeError("A game event handler must be a function.");
